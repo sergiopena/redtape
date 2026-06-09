@@ -1,0 +1,330 @@
+# ─────────────────────────────────────────────────────────────
+# RedTape Configuration File
+# ─────────────────────────────────────────────────────────────
+#
+# global_data: Shared values that can be referenced in text entries
+#              using the {{key}} template syntax.
+#
+# pdfs:        List of PDF files to process. Each entry has:
+#   filename:        Source PDF name (must exist in the input dir)
+#   output_filename: (optional) Name for the filled PDF in the output dir
+#   texts:           List of text overlays
+#     - value:    The text to insert (use {{key}} for global_data values)
+#       page:     Page number (0-indexed)
+#       x:        X coordinate in points (from left edge)
+#       y:        Y coordinate in points (from top edge)
+#       font_size: Font size in points (default: 11)
+#       font:     Font name (default: helv). Options: helv, tiro, cour, etc.
+#       color:    Hex color (default: #000000)
+#   images:          List of image overlays (signatures, stamps, etc.)
+#     - path:    Path to the image file (relative to config dir or absolute)
+#       page:    Page number (0-indexed)
+#       x:       X coordinate in points (from left edge)
+#       y:       Y coordinate in points (from top edge)
+#       width:   Image width in points
+#       height:  Image height in points
+#
+# TIP: Run `python redtape.py inspect` to see page dimensions
+#      and figure out the coordinates you need.
+# ─────────────────────────────────────────────────────────────
+
+global_data:
+  date: "31/MAY/2026"
+  full_name: "PETER SCOTT McMILLAN"
+  last_name: "McMILLAN"
+  middle_name: "SCOTT"
+  first_name: "PETER"
+  index_number: "1234567"
+  date_of_birth: "01/JAN/1980"
+  beneficiary_1_name: "VERONICA\nCHIQUITIN VILA"
+  beneficiary_1_address: "Pº MIGUEL DE UNAMUNO 31 1ºIZQ A\n24401 Ponferrada ESPAÑA"
+  beneficiary_1_relationship: "SPOUSE"
+  beneficiary_1_date_of_birth: "22/AUG/1982"
+  beneficiary_1_percentage: "100%"
+  witness_1_name: "SCOTT AUSTIN\nMcMILLAN"
+  witness_1_address: "123 Main Street, City, Country"
+  witness_2_name: "TERRY McMILLAN"
+  witness_2_address: "789 Main Street, City, Country"
+  email: "[EMAIL_ADDRESS]"
+  address: "999 Main Street, City, Country"
+  nationality: "BRITISH"
+
+pdfs:
+  # ── PDF 1: Contract.pdf ──
+  - filename: "Contract.pdf"
+    description: "Contract"
+    output_filename: "filled_Contract.pdf"
+    texts:
+      - value: "{{date}}"
+        page: 2
+        x: 70
+        y: 413
+        font_size: 11
+    images:
+      - path: "signatures/signature.png"
+        page: 2
+        x: 110
+        y: 365
+        width: 150
+        height: 50
+
+  # ── PDF 2: DoB.pdf ──
+  - filename: "DoB.pdf"
+    description: "Designation of Beneficiaries"
+    output_filename: "filled_DoB.pdf"
+    texts:
+      - value: "{{full_name}}"
+        page: 0
+        x: 34
+        y: 207
+        font_size: 5
+        font: "helv"
+        color: "#000000"
+      - value: "{{date_of_birth}}"
+        page: 0
+        x: 137
+        y: 207
+        font_size: 11
+        font: "helv"
+        color: "#000000"
+      - value: "{{index_number}}"
+        page: 0
+        x: 225
+        y: 207
+        font_size: 11
+        font: "helv"
+        color: "#000000"
+      - value: "{{beneficiary_1_name}}"
+        page: 0
+        x: 66
+        y: 450
+        font_size: 9
+        font: "helv"
+        color: "#000000"
+      - value: "{{beneficiary_1_address}}"
+        page: 0
+        x: 166
+        y: 450
+        font_size: 9
+        font: "helv"
+        color: "#000000"
+      - value: "{{beneficiary_1_relationship}}"
+        page: 0
+        x: 387
+        y: 450
+        font_size: 9
+      - value: "{{beneficiary_1_date_of_birth}}"
+        page: 0
+        x: 463
+        y: 450
+        font_size: 8
+      - value: "{{beneficiary_1_percentage}}"
+        page: 0
+        x: 520 
+        y: 450
+        font_size: 9
+      - value: "{{witness_1_name}}"
+        page: 0
+        x: 66
+        y: 666  
+        font_size: 8
+      - value: "{{witness_1_address}}"
+        page: 0
+        x: 166
+        y: 666
+        font_size: 8
+      - value: "{{date}}"
+        tip: "witness_2_date"
+        page: 0
+        x: 520
+        y: 666
+        font_size: 8 
+      - value: "{{witness_2_name}}"
+        page: 0
+        x: 66
+        y: 690 
+        font_size: 8
+      - value: "{{witness_2_address}}"
+        page: 0
+        x: 166
+        y: 690
+        font_size: 8
+      - value: "{{date}}"
+        tip: "witness_2_date"
+        page: 0
+        x: 520
+        y: 690 
+        font_size: 8
+      - value: "{{date}}"
+        page: 0
+        x: 480
+        y: 740
+        font_size: 8
+    images:
+      - path: "signatures/signature.png"
+        page: 0
+        x: 110
+        y: 710 
+        width: 120
+        height: 50
+      - path: "signatures/signature_witness1.png"
+        page: 0
+        x: 386
+        y: 640
+        with: 120
+        height: 50  
+      - path: "signatures/signature_witness2.png"
+        page: 0
+        x: 387
+        y: 666
+        width: 120
+        height: 50
+        
+
+  # ── PDF 3: DoNE.pdf ──
+  - filename: "DoNE.pdf"
+    description: "Declaration of Non-Employment"
+    output_filename: "filled_DoNE.pdf"
+    texts:
+      - value: "X"
+        page: 0
+        x: 58
+        y: 252
+        font_size: 11
+      - value: "X"
+        page: 0
+        x: 47
+        y: 520
+        font_size: 11
+      - value: "X"
+        page: 0
+        x: 47
+        y: 592
+        font_size: 11
+      - value: "X"
+        page: 0
+        x: 47
+        y: 664
+        font_size: 11
+
+      - value: "{{index_number}}"   
+        page: 0
+        x: 427
+        y: 152
+        font_size: 9
+        
+      - value: "{{full_name}}"
+        page: 0
+        x: 165
+        y: 152
+        font_size: 9
+        font: "helv"
+        color: "#000000"
+      - value: "{{date}}"
+        page: 0
+        x: 432
+        y: 705
+        font_size: 11
+    images:
+      - path: "signatures/signature.png"
+        page: 0
+        x: 123
+        y: 660
+        width: 150
+        height: 50
+
+  # ── PDF 4: MedicalCertificate.pdf ──
+  - filename: "MedicalCertificate.pdf"
+    description: "FAO Medical Certificate / Fitness for Work"
+    output_filename: "filled_MedicalCertificate.pdf"
+    texts:
+      - value: "{{last_name}}"
+        page: 0
+        x: 137
+        y: 103
+        font_size: 11
+      - value: "{{first_name}}"
+        page: 0
+        x: 137
+        y: 128
+        font_size: 11
+      - value: "{{middle_name}}"
+        page: 0
+        x: 430
+        y: 103
+        font_size: 11
+      - value: "{{date_of_birth}}"
+        page: 0
+        x: 137
+        y: 150
+        font_size: 11
+      - value: "{{nationality}}"
+        page: 0
+        x: 430
+        y: 150
+
+      - value: "X"
+        page: 0
+        x: 163
+        y: 175
+      - value: "{{email}}"
+        page: 0
+        x: 430
+        y: 175
+      - value: "{{full_name}}"
+        page: 0
+        x: 150
+        y: 250
+        font_size: 11
+      - value: "X"
+        page: 0
+        x: 125
+        y: 267
+      - value: "X"
+        page: 0
+        x: 182
+        y: 267
+      - value: "{{full_name}}"
+        page: 0
+        x: 102
+        y: 460
+        font_size: 9
+      - value: "{{date}}"
+        page: 0
+        x: 57
+        y: 550
+        font_size: 9
+
+    images:
+      - path: "signatures/signature.png"
+        page: 0
+        x: 170
+        y: 510
+        width: 150
+        height: 50
+
+  # ── PDF 5: TOR.pdf ──
+  - filename: "TOR.pdf"
+    description: "Terms of Reference"
+    output_filename: "filled_TOR.pdf"
+    texts:
+      - value: "{{full_name}}"
+        page: 1
+        x: 150
+        y: 600
+        font_size: 11
+        font: "helv"
+        color: "#000000"
+      - value: "{{date}}"
+        page: 1
+        x: 150
+        y: 620
+        font_size: 11
+    images:
+      - path: "signatures/signature.png"
+        page: 1
+        x: 130
+        y: 620
+        width: 150
+        height: 50
+
